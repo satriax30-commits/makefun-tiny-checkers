@@ -14,15 +14,14 @@ moves, history ordering; captures past depth, crowning keeps depth)
 plus a residual int8 neural net on its static eval. The net is a
 mirror-symmetric E=7 perspective net (two fixed-frame accumulators,
 one per piece colour), post-training-quantized to int8 with no
-measured loss (val Huber 27.01 → 26.99). 180° rotation + colour
-swap is a symmetry of checkers, so only the 64 Black rows are
-stored (448 B); White rows are rebuilt by mirror at import, exact
-integers. Eval is material (man 100, king 130) + piece-square terms
-+ an endgame trade term + the net term (clamped ±150 cp). Search
-runs to a fixed node budget per move (30,000 / 22,500 / 15,000 by
-piece count) — never a clock — so a replay plays the same game. One
-legal move is played at once; if the referee's legal list ever
-disagrees, the first legal move is played.
+measured loss (val Huber 27.01 → 26.99). Only the 64 Black rows are
+stored (448 B); White rows are rebuilt by mirror at import. Eval is
+material (man 100, king 130) + piece-square terms + an endgame trade
+term + the net term (clamped ±150 cp). Search runs to a fixed node
+budget per move (30,000 / 22,500 / 15,000 by piece count) — never a
+clock — so a replay plays the same game. One legal move is played at
+once; if the referee's legal list ever disagrees, the first legal
+move is played.
 
 Measured vs the submitted Kala entry (Elo 1212.6): 14 seeds × 40
 games, pooled +58.2, mean +59.0, SE 10.8 — ship rule (mean ≥ +20,
@@ -46,7 +45,7 @@ stands on: `c3d4`, `a3c5e7`.
 
 - `main.py` is the whole engine: at most 4,096 bytes as committed,
   Python 3.13, standard library only. This entry's `main.py` is
-  3,877 bytes.
+  4,007 bytes.
 - Compression is allowed and counted. A `main.py` that unpacks and execs
   a compressed payload (`lzma`, `zlib`) is fine; the payload and the
   unpacker are both part of its 4,096 bytes.
@@ -55,6 +54,4 @@ stands on: `c3d4`, `a3c5e7`.
 
 ## The clock
 
-The env gives 360 seconds of thinking a trial (15 a game on average)
-and at most 10 seconds a move. Kala-NNUE spends roughly 0.22 s a move,
-well inside both.
+360 s a trial, 10 s a move; Kala-NNUE spends ~0.22 s a move.
